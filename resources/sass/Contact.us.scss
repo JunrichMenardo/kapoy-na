@@ -1,0 +1,208 @@
+/* ---------- Contact page (yellow theme, two-column via CSS-only floats) ---------- */
+.page-contact {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #fffbea; /* soft yellow background */
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.8s ease-in-out;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* heading */
+.page-contact h2 {
+  color: #ffb300;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* status message */
+.page-contact .status-msg {
+  text-align: center;
+  margin: 8px 0 14px;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+/* layout using floats (non-invasive) */
+.page-contact .form-container {
+  float: left;
+  width: 38%;
+  min-width: 280px;
+  background: #ffffff;
+  padding: 20px;
+  border: 2px solid #ffd54f;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+.page-contact .table-container {
+  float: right;
+  width: 60%;
+  min-width: 320px;
+  background: #ffffff;
+  padding: 20px;
+  border: 2px solid #ffd54f;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+/* ensure clears floats so page-contact grows correctly */
+.page-contact::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* form inputs */
+.page-contact .form input,
+.page-contact .form textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ffd54f;
+  font-size: 14px;
+  background: #fffef8;
+  box-sizing: border-box;
+}
+
+.page-contact .form input:focus,
+.page-contact .form textarea:focus {
+  border-color: #ffca28;
+  outline: none;
+  box-shadow: 0 0 8px rgba(255, 202, 40, 0.35);
+}
+
+/* primary button */
+.page-contact .form .btn-animated,
+.page-contact .form button {
+  display: inline-block;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #ffc107, #ffb300);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.page-contact .form .btn-animated:hover,
+.page-contact .form button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.98);
+}
+
+/* table styles */
+.page-contact .table-container h3 {
+  color: #ffb300;
+  margin-bottom: 12px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.page-contact table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed;
+  word-wrap: break-word;
+}
+
+.page-contact table th,
+.page-contact table td {
+  padding: 10px 12px;
+  border: 1px solid #ffe082;
+  text-align: left;
+  vertical-align: top;
+}
+
+.page-contact table th {
+  background: #fff59d;
+  color: #333;
+  font-weight: 700;
+}
+
+.page-contact table tr:nth-child(even) {
+  background: #fffde7;
+}
+
+/* action buttons inside table */
+.page-contact .btn-edit,
+.page-contact .btn-delete,
+.page-contact table button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.page-contact .btn-edit {
+  background: #ffb74d;
+}
+.page-contact .btn-edit:hover {
+  background: #ffa726;
+}
+
+.page-contact .btn-delete {
+  background: #ef5350;
+}
+.page-contact .btn-delete:hover {
+  background: #e53935;
+}
+
+/* small screens: stack vertically */
+@media (max-width: 880px) {
+  .page-contact .form-container,
+  .page-contact .table-container {
+    float: none;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .page-contact .table-container {
+    order: 2;
+  }
+}
+
+/* tiny screens: make table horizontal scroll if needed */
+@media (max-width: 480px) {
+  .page-contact table,
+  .page-contact thead,
+  .page-contact tbody,
+  .page-contact th,
+  .page-contact td,
+  .page-contact tr {
+    display: table;
+  }
+
+  .page-contact table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* fade-in animation kept */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
